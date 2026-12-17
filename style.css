@@ -733,8 +733,14 @@ figure, h1, h2, p { margin: 0; }
   [data-view="orbit"] .art-stage { --card-width: clamp(128px, 22vw, 230px); }
 }
 
-@media (741px <= width <= 900px) {
-  .hero-portrait { inset-inline-start: 54.5%; height: 82%; }
+@media (max-width: 900px) {
+  .hero-portrait {
+    inset-block-end: 51%;
+    height: min(82%, calc(60cqw + max(0px, 100vw - 740px)));
+    transform: translate(-50%, 50%);
+  }
+
+  .hero-portrait::before { filter: blur(clamp(4px, 1cqw, 12px)); }
 }
 
 @media (max-width: 740px) {
@@ -742,11 +748,8 @@ figure, h1, h2, p { margin: 0; }
   .signature { font-size: 21px; }
   .navigation { gap: clamp(11px, 3vw, 24px); }
   .navigation a { font-size: 12px; }
-  .hero { min-height: clamp(510px, calc(100svh - 125px), 665px); }
-  .hero-title { top: 50%; }
-  .hero-portrait { inset-block-end: 16%; inset-inline-start: 52%; height: min(73%, 144cqw); }
+  .hero { min-height: clamp(350px, 112vw, min(740px, calc(100svh - 64px))); }
   .hero-link { min-height: 47px; padding-inline: 21px; font-size: 13px; }
-  .hero-link, .hero-dates { bottom: 4.5%; }
   .works-panel {
     --gallery-stage-height: clamp(235px, 67vw, 330px);
     --orbit-heading-row: clamp(38px, 9.5vw, 72px);
